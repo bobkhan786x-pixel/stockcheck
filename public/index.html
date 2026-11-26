@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#050914">
+<title>PS5 Refurbished Radar</title>
+<style>
+:root{--red:#ff263e;--blue:#168dff;--ink:#050914;--panel:rgba(5,12,27,.88);--muted:#aebbd0}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#030711;color:#f5f7ff;font-family:Inter,ui-sans-serif,system-ui,Segoe UI,Arial,sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;z-index:-3;background:radial-gradient(ellipse at 50% 15%,#11234a 0,transparent 43%),radial-gradient(ellipse at 5% 55%,#35102c 0,transparent 38%),radial-gradient(ellipse at 95% 55%,#062a55 0,transparent 40%),linear-gradient(180deg,#050916,#02050c 70%,#071021)}
+body:after{content:"";position:fixed;inset:0;z-index:-2;opacity:.25;pointer-events:none;background-image:linear-gradient(120deg,transparent 48%,#248bff18 50%,transparent 53%),radial-gradient(#fff 0.7px,transparent .9px);background-size:100% 100%,80px 80px;animation:starDrift 28s linear infinite}
+@keyframes starDrift{to{background-position:0 0,80px 160px}}
+header{height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(18px,5vw,76px);border-bottom:1px solid #5c6b8b44;background:#050914cc;backdrop-filter:blur(14px);position:sticky;top:0;z-index:20}
+.brand{font-weight:900;letter-spacing:.08em;font-size:20px}.brand span{color:var(--red);text-shadow:0 0 14px #ff243d}
+nav{display:flex;gap:9px;align-items:center}nav a,.sound{color:#dce6f7;text-decoration:none;font-size:13px;padding:10px 14px;border-radius:30px;border:1px solid transparent;background:transparent}nav a:hover,.sound:hover{border-color:#ff435a88;box-shadow:0 0 18px #ff263e33}
+.sound{border:1px solid #5d6c8a66;cursor:pointer}
+.hero{position:relative;min-height:530px;padding:56px 20px 32px;display:flex;flex-direction:column;align-items:center;text-align:center;isolation:isolate}
+.hero:before{content:"";position:absolute;z-index:-1;width:min(800px,90vw);height:320px;top:20px;border-radius:50%;background:radial-gradient(ellipse,#102f65aa 0,transparent 68%);filter:blur(20px)}
+.character{position:absolute;top:15px;width:clamp(170px,24vw,350px);height:500px;object-fit:contain;object-position:bottom;opacity:.82;filter:drop-shadow(0 0 22px #176cff88);z-index:-1;pointer-events:none;animation:float 6s ease-in-out infinite}
+.character.left{left:-35px;filter:drop-shadow(0 0 24px #ff273f99);mask-image:linear-gradient(to bottom,#000 0 78%,transparent 100%)}
+.character.right{right:-25px;animation-delay:-3s;mask-image:linear-gradient(to bottom,#000 0 78%,transparent 100%)}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.eyebrow{font-size:11px;letter-spacing:.32em;color:#9db9df;text-transform:uppercase;margin:0 0 18px}
+h1{font-family:Georgia,serif;font-size:clamp(40px,7vw,82px);line-height:.9;letter-spacing:.015em;margin:0;text-transform:uppercase;font-weight:900;color:#f6f8ff;text-shadow:0 0 8px #e7f4ff,0 0 22px #168dff,0 0 42px #168dff88;position:relative}
+h1 .radar{display:block;margin-top:10px;color:#ff344b;font-style:italic;text-shadow:0 0 7px #ffced2,0 0 18px #ff243e,0 0 38px #ff243e;animation:redPulse 3s ease-in-out infinite}
+@keyframes redPulse{50%{text-shadow:0 0 9px #fff,0 0 26px #ff243e,0 0 58px #ff243e}}
+.flame-line{height:3px;width:min(560px,75vw);margin:25px auto 18px;background:linear-gradient(90deg,transparent,var(--red),#fff,var(--blue),transparent);box-shadow:0 0 18px var(--blue),0 0 22px var(--red);position:relative;overflow:hidden}
+.flame-line:after{content:"";position:absolute;inset:-5px;background:linear-gradient(90deg,transparent,#fff8,transparent);transform:translateX(-100%);animation:sweep 3.5s linear infinite}
+@keyframes sweep{to{transform:translateX(200%)}}
+.sub{font-size:11px;letter-spacing:.24em;color:#b9c8df;text-transform:uppercase}
+.tabs{display:flex;gap:4px;margin-top:28px;padding:5px;border:1px solid #53698b55;background:#07101ecc;border-radius:13px;backdrop-filter:blur(10px)}
+.tabs a{color:#d9e5f6;text-decoration:none;font-size:13px;padding:10px 18px;border-radius:9px}
+.tabs a:first-child{background:#a20f28aa;box-shadow:0 0 18px #ff233d77;border:1px solid #ff5268}
+main{width:min(1050px,calc(100% - 32px));margin:0 auto 90px;position:relative;z-index:1}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px;margin-top:-12px}
+.card{position:relative;padding:17px 16px 18px;border-radius:17px;border:1px solid #ff304b88;background:linear-gradient(160deg,#071327f2,#030711f5 65%);box-shadow:0 0 22px #ff1e3c20,inset 0 0 28px #0b5dc51c;overflow:hidden;transition:transform .35s,border-color .35s,box-shadow .35s}
+.card:before{content:"";position:absolute;inset:-1px;background:linear-gradient(115deg,transparent 25%,#168dff25 45%,transparent 62%);transform:translateX(-100%);animation:cardShine 7s ease-in-out infinite}
+.card:hover{transform:translateY(-7px);border-color:#40a9ff;box-shadow:0 0 28px #167cff55,0 0 18px #ff263e33}
+@keyframes cardShine{45%,100%{transform:translateX(110%)}}
+.tag{display:inline-block;border:1px solid #ff526a88;color:#ffdce1;background:#6b0b20aa;padding:5px 9px;border-radius:30px;font-size:10px;letter-spacing:.1em;position:relative}
+.console-art{height:145px;display:flex;justify-content:center;align-items:center;position:relative;margin:2px 0 5px}
+.console-art:after{content:"";position:absolute;width:72%;height:15px;bottom:9px;border-radius:50%;background:#138eff;filter:blur(12px);opacity:.8;box-shadow:0 0 22px #168dff}
+.console-svg{height:137px;max-width:100%;position:relative;z-index:1;filter:drop-shadow(0 5px 10px #000)}
+.card h2{font-size:16px;margin:5px 0 4px;position:relative}
+.desc{font-size:11px;color:#9eacc1;position:relative}
+.price{font-size:22px;font-weight:900;color:#ff4c5e;margin:9px 0;text-shadow:0 0 14px #ff253f77;position:relative}
+.stock{font-size:11px;display:inline-flex;align-items:center;gap:7px;border-radius:30px;padding:5px 10px;background:#42101b;border:1px solid #b82b43;color:#ffd7de;position:relative}
+.dot{width:7px;height:7px;border-radius:50%;background:#ff344b;box-shadow:0 0 9px currentColor}
+.stock.available{background:#073522;border-color:#1c9a66;color:#a9ffd5}.stock.available .dot{background:#29ed9b}
+.stock.unknown{background:#33280a;border-color:#9e812e;color:#ffe9a6}.stock.unknown .dot{background:#ffcf4a}
+.check{display:block;width:100%;padding:12px 10px;margin-top:13px;color:#f5f8ff;border:1px solid #3b76ba;border-radius:10px;background:linear-gradient(100deg,#071326,#0a1d36);font-weight:750;cursor:pointer;box-shadow:0 0 13px #147dff20;transition:.2s}
+.check:hover{border-color:#ff4c5e;box-shadow:0 0 17px #ff253f55}
+.check:disabled{opacity:.55;cursor:wait}
+.sony{display:block;margin-top:9px;color:#bdcbe0;text-decoration:none;font-size:11px}
+.sony:hover{color:#fff;text-shadow:0 0 10px var(--blue)}
+.checked{font-size:10px;color:#8292aa;margin-top:9px;min-height:14px}
+.all-wrap{display:flex;align-items:center;justify-content:space-between;gap:15px;margin:19px 0 18px;padding:10px 15px;border-radius:15px;border:1px solid #168dff77;background:linear-gradient(90deg,#07162b,#140817,#07162b);box-shadow:0 0 22px #168dff24;flex-wrap:wrap}
+.all{min-width:260px;flex:1;max-width:420px;padding:15px 22px;border:1px solid #ff4a60;border-radius:40px;background:linear-gradient(90deg,#5b0718,#a10b25,#420815);color:white;font-size:15px;font-weight:850;cursor:pointer;box-shadow:0 0 17px #ff1d3f88,inset 0 0 15px #ff9ba733}
+.all:hover{filter:brightness(1.2);transform:translateY(-1px)}
+#allTime{font-size:12px;color:#b4c5de}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
+.feature{border:1px solid #33486788;background:#060d1bea;border-radius:13px;padding:17px;display:flex;gap:12px;align-items:center;box-shadow:0 0 20px #0b62bf18}
+.feature b{display:block;color:#ff5668;font-size:13px}.feature small{display:block;color:#a8b7cb;margin-top:4px;font-size:11px}
+.feature .ico{font-size:24px;color:#ff5366;text-shadow:0 0 13px #ff253f}
+section.info{margin-top:85px;padding:28px;border:1px solid #31517a88;border-radius:18px;background:#07101ddc;scroll-margin-top:85px}
+section.info h2{color:#ff5668;text-shadow:0 0 15px #ff263e77}
+.info p,.info li{color:#b5c3d8;line-height:1.65;font-size:13px}
+footer{text-align:center;color:#64758d;font-size:11px;padding:30px}
+#toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#101c30;border:1px solid #3985c9;padding:12px 18px;border-radius:30px;z-index:40;transition:.25s;font-size:13px;box-shadow:0 0 20px #168dff44}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:850px){.character{opacity:.27;width:210px}.cards{grid-template-columns:1fr;max-width:480px;margin:0 auto}.hero{min-height:450px}.features{grid-template-columns:1fr}.tabs a{padding:9px 10px;font-size:11px}header{padding:0 15px}nav a{display:none}.all-wrap{justify-content:center}#allTime{width:100%;text-align:center}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">◉ PS5 <span>RADAR</span></div>
+  <nav><a href="#home">Home</a><a href="#checker">Stock Checker</a><a href="#updates">Updates</a><a href="#info">Info</a></nav>
+  <button class="sound" id="soundBtn" aria-pressed="false">♫ Sound: Off</button>
+</header>
+<section class="hero" id="home">
+  <img class="character left" src="/assets/madara.png" alt="Madara artwork">
+  <img class="character right" src="/assets/gojo.png" alt="Gojo artwork">
+  <p class="eyebrow">Certified refurbished · PlayStation UK</p>
+  <h1>PS5 Refurbished<span class="radar">Radar</span></h1>
+  <div class="flame-line"></div>
+  <div class="sub">Real-time stock checker for Sony refurbished PS5 consoles</div>
+  <div class="tabs"><a href="#home">⌂ Home</a><a href="#checker">◇ Stock Checker</a><a href="#updates">◷ Updates</a><a href="#info">ⓘ Info</a></div>
+</section>
+<main>
+<section class="cards" id="checker" aria-label="Console stock">
+<article class="card" data-model="original">
+  <span class="tag">REFURBISHED</span>
+  <div class="console-art">
+    <svg class="console-svg" viewBox="0 0 180 150" role="img" aria-label="Illustration of original PS5 console">
+      <path d="M63 12 Q43 5 38 25 L35 130 Q42 143 66 137 L72 27 Q72 17 63 12Z" fill="#e9f1ff"/><path d="M66 15 Q79 17 82 31 L81 131 Q77 140 66 137 L70 28Z" fill="#a9c8f2"/><path d="M38 25 Q45 17 62 22 L69 28 L62 133 Q48 138 37 130Z" fill="#f8fbff"/><path d="M82 32 L91 35 L92 128 L82 131Z" fill="#151e30"/><path d="M94 115 Q119 102 145 113 L152 126 Q151 135 139 136 L104 133Z" fill="#dfeaff"/><path d="M107 111 L111 104 L121 103 L126 110 L125 129 L111 130Z" fill="#f6f8ff"/><circle cx="119" cy="118" r="2" fill="#8fa8cf"/>
+    </svg>
+  </div>
+  <h2>PS5 (Original) – Disc Edition</h2><div class="desc">Certified refurbished by PlayStation</div>
+  <div class="price">£449.99</div>
+  <div class="stock unknown" id="status-original"><i class="dot"></i><span>Not checked yet</span></div>
+  <button class="check" data-check="original">↻ Check Stock</button>
+  <a class="sony" href="https://direct.playstation.com/en-gb/buy-consoles/certified-refurbished-playstation5-console" target="_blank" rel="noopener">↗ View on Sony Website</a>
+  <div class="checked" id="checked-original">Last checked: —</div>
+  <div class="checked" id="modified-original">Sony page updated: not provided</div>
+</article>
+<article class="card" data-model="slim-disc">
+  <span class="tag">REFURBISHED</span>
+  <div class="console-art">
+    <svg class="console-svg" viewBox="0 0 180 150" role="img" aria-label="Illustration of PS5 Slim disc console">
+      <path d="M58 10 Q43 5 39 23 L35 130 Q41 141 62 137 L68 26 Q68 16 58 10Z" fill="#e9f1ff"/><path d="M63 14 Q77 17 79 29 L79 130 Q74 139 62 137 L67 28Z" fill="#9dbce9"/><path d="M40 25 L62 21 L67 29 L61 133 Q48 137 38 130Z" fill="#f9fbff"/><path d="M80 34 L88 38 L88 128 L79 131Z" fill="#101a2b"/><path d="M94 114 Q119 101 146 112 L153 125 Q151 135 140 136 L104 133Z" fill="#e1eaff"/><path d="M108 111 L113 104 L122 104 L127 110 L126 129 L111 130Z" fill="#fff"/><circle cx="120" cy="118" r="2" fill="#8fa8cf"/>
+    </svg>
+  </div>
+  <h2>PS5 Slim – Disc Edition</h2><div class="desc">Certified refurbished by PlayStation</div>
+  <div class="price">£479.99</div>
+  <div class="stock unknown" id="status-slim-disc"><i class="dot"></i><span>Not checked yet</span></div>
+  <button class="check" data-check="slim-disc">↻ Check Stock</button>
+  <a class="sony" href="https://www.playstation.com/en-gb/ps5/certified-refurbished-ps5-slim/" target="_blank" rel="noopener">↗ View on Sony Website</a>
+  <div class="checked" id="checked-slim-disc">Last checked: —</div>
+  <div class="checked" id="modified-slim-disc">Sony page updated: not provided</div>
+</article>
+<article class="card" data-model="slim-digital">
+  <span class="tag">REFURBISHED</span>
+  <div class="console-art">
+    <svg class="console-svg" viewBox="0 0 180 150" role="img" aria-label="Illustration of PS5 Slim Digital console">
+      <path d="M58 10 Q43 5 39 23 L35 130 Q41 141 62 137 L68 26 Q68 16 58 10Z" fill="#e9f1ff"/><path d="M63 14 Q77 17 79 29 L79 130 Q74 139 62 137 L67 28Z" fill="#9dbce9"/><path d="M40 25 L62 21 L67 29 L61 133 Q48 137 38 130Z" fill="#f9fbff"/><path d="M80 34 L88 38 L88 128 L79 131Z" fill="#101a2b"/><path d="M94 114 Q119 101 146 112 L153 125 Q151 135 140 136 L104 133Z" fill="#e1eaff"/><path d="M108 111 L113 104 L122 104 L127 110 L126 129 L111 130Z" fill="#fff"/><circle cx="120" cy="118" r="2" fill="#8fa8cf"/>
+    </svg>
+  </div>
+  <h2>PS5 Slim – Digital Edition</h2><div class="desc">Certified refurbished by PlayStation</div>
+  <div class="price">£429.99</div>
+  <div class="stock unknown" id="status-slim-digital"><i class="dot"></i><span>Not checked yet</span></div>
+  <button class="check" data-check="slim-digital">↻ Check Stock</button>
+  <a class="sony" href="https://www.playstation.com/en-gb/ps5/certified-refurbished-ps5-slim-digital-edition/" target="_blank" rel="noopener">↗ View on Sony Website</a>
+  <div class="checked" id="checked-slim-digital">Last checked: —</div>
+  <div class="checked" id="modified-slim-digital">Sony page updated: not provided</div>
+</article>
+</section>
+<div class="all-wrap">
+  <button class="all" id="checkAll">⟳ Check All Consoles</button>
+  <div id="allTime">Last checked: —</div>
+</div>
+<section class="features" id="updates">
+  <div class="feature"><span class="ico">♧</span><div><b>Live Stock Tracking</b><small>Checks Sony's official product pages</small></div></div>
+  <div class="feature"><span class="ico">⚡</span><div><b>Fresh Results</b><small>One fresh page request per manual check</small></div></div>
+  <div class="feature"><span class="ico">♧</span><div><b>Page Update Info</b><small>Shows Sony's timestamp only when supplied</small></div></div>
+</section>
+<section class="info" id="info">
+  <h2>How this checker works</h2>
+  <p>Each check requests the corresponding public Sony UK refurbished product page through a Netlify serverless function. It looks for clear stock wording and purchase signals. Sony can change its page structure, cache responses or block automated requests, so ambiguous results are shown as “Unable to confirm” rather than guessed.</p>
+  <ul>
+    <li><b>Last checked</b> is the time this dashboard requested Sony's page.</li>
+    <li><b>Sony page updated</b> is shown only if Sony provides a Last-Modified header or a recognised page date. Sony may not provide one.</li>
+    <li>“Possibly in stock” is a signal to open Sony and confirm; it is not a guarantee that checkout will succeed.</li>
+    <li>This is an unofficial personal project and is not affiliated with Sony or PlayStation.</li>
+  </ul>
+</section>
+</main>
+<footer>PS5 REFURBISHED RADAR · Unofficial stock monitor · Always confirm availability on PlayStation Direct</footer>
+<div id="toast" role="status"></div>
+<script>
+const models=["original","slim-disc","slim-digital"];
+const toastEl=document.getElementById("toast");
+function toast(s){toastEl.textContent=s;toastEl.classList.add("show");setTimeout(()=>toastEl.classList.remove("show"),2600)}
+function fmt(d){return new Date(d).toLocaleString(undefined,{dateStyle:"medium",timeStyle:"short"})}
+async function checkOne(model){
+ const btn=document.querySelector(`[data-check="${model}"]`),status=document.getElementById(`status-${model}`);
+ btn.disabled=true;btn.textContent="Checking Sony…";status.className="stock unknown";status.querySelector("span").textContent="Checking…";
+ try{
+  const r=await fetch(`/.netlify/functions/check-stock?model=${encodeURIComponent(model)}&t=${Date.now()}`,{cache:"no-store"});
+  const data=await r.json();
+  if(!r.ok)throw new Error(data.message||"Request failed");
+  status.className="stock "+(data.status==="in_stock"?"available":data.status==="out_of_stock"?"":"unknown");
+  const labels={in_stock:"Possibly in stock — confirm on Sony",out_of_stock:"Out of stock",unknown:"Unable to confirm"};
+  status.querySelector("span").textContent=labels[data.status]||labels.unknown;
+  document.getElementById(`checked-${model}`).textContent="Last checked: "+fmt(data.checkedAt||Date.now());
+  document.getElementById(`modified-${model}`).textContent="Sony page updated: "+(data.pageUpdated?fmt(data.pageUpdated):"not provided");
+  if(data.price)document.querySelector(`[data-model="${model}"] .price`).textContent=data.price;
+  if(data.message)toast(data.message);
+  return data;
+ }catch(e){
+  status.className="stock unknown";status.querySelector("span").textContent="Check failed";
+  document.getElementById(`checked-${model}`).textContent="Last checked: "+fmt(Date.now());
+  toast(e.message||"Could not check Sony");
+  return null;
+ }finally{btn.disabled=false;btn.textContent="↻ Check Stock"}
+}
+document.querySelectorAll("[data-check]").forEach(b=>b.addEventListener("click",()=>checkOne(b.dataset.check)));
+document.getElementById("checkAll").addEventListener("click",async()=>{
+ const btn=document.getElementById("checkAll");btn.disabled=true;btn.textContent="Checking all models…";
+ // Sequential requests avoid sending a burst to Sony.
+ for(const m of models)await checkOne(m);
+ document.getElementById("allTime").textContent="Last checked: "+fmt(Date.now());
+ btn.disabled=false;btn.textContent="⟳ Check All Consoles";
+});
+const playlist=["/assets/track-1.mp3","/assets/track-2.mp3"];
+const musicPlayer=new Audio();
+musicPlayer.preload="auto";
+musicPlayer.volume=0.55;
+let soundOn=false;
+let lastTrack=-1;
+let currentTrack=-1;
+function chooseNextTrack(){
+ let next=Math.floor(Math.random()*playlist.length);
+ if(playlist.length>1 && next===lastTrack) next=(next+1+Math.floor(Math.random()*(playlist.length-1)))%playlist.length;
+ return next;
+}
+async function playNextTrack(){
+ if(!soundOn)return;
+ currentTrack=chooseNextTrack();
+ lastTrack=currentTrack;
+ musicPlayer.src=playlist[currentTrack];
+ try{await musicPlayer.play();}
+ catch(e){soundOn=false;const b=document.getElementById("soundBtn");b.textContent="♫ Sound: Off";b.setAttribute("aria-pressed","false");toast("Press Sound again to allow music playback.");}
+}
+musicPlayer.addEventListener("ended",()=>{if(soundOn)playNextTrack();});
+musicPlayer.addEventListener("error",()=>{if(soundOn)toast("A music file could not be loaded. Check the assets folder.");});
+document.getElementById("soundBtn").addEventListener("click",async()=>{
+ const b=document.getElementById("soundBtn");
+ if(!soundOn){
+  soundOn=true;b.textContent="♫ Sound: On";b.setAttribute("aria-pressed","true");
+  if(musicPlayer.paused)await playNextTrack();
+ }else{
+  soundOn=false;musicPlayer.pause();musicPlayer.currentTime=0;
+  b.textContent="♫ Sound: Off";b.setAttribute("aria-pressed","false");
+ }
+});
+</script>
+</body>
+</html>
